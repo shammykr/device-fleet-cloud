@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snapshot-worker
+spec:
+  selector:
+    matchLabels: {app: snapshot-worker}
+  template:
+    metadata:
+      labels: {app: snapshot-worker}
+    spec:
+      containers:
+        - name: worker
+          image: device-fleet/worker:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: {name: fleet-config}
+            - secretRef: {name: fleet-secrets}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 1536Mi}
