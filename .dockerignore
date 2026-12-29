@@ -1,0 +1,6 @@
+.git
+.kube
+bin
+terraform
+worker
+k8s
